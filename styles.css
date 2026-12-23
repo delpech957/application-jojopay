@@ -1,0 +1,309 @@
+:root {
+  --green: #1f66d1;
+  --green-dark: #154b96;
+  --mint: #e4eefc;
+  --cream: #f7f8f5;
+  --ink: #19211f;
+  --muted: #7b8581;
+  --line: #e8ece9;
+  --orange: #ffad20;
+  --red: #dd6b63;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  font-family: "DM Sans", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 15% 15%, rgba(31, 102, 209, .11), transparent 24rem),
+    linear-gradient(145deg, #edf3fa 0%, #fafbfd 70%);
+}
+button, input { font: inherit; }
+button { cursor: pointer; }
+
+.app-shell { min-height: 100vh; display: grid; grid-template-columns: 82px minmax(320px, 430px); justify-content: center; align-items: center; gap: 24px; padding: 22px; }
+.side-rail { width: 82px; height: 720px; border-radius: 28px; background: rgba(255,255,255,.86); border: 1px solid rgba(255,255,255,.9); box-shadow: 0 18px 50px rgba(27,68,55,.10); display: flex; flex-direction: column; align-items: center; padding: 16px 10px; backdrop-filter: blur(12px); }
+.brand-mark { width: 48px; height: 48px; border: 0; border-radius: 16px; padding: 0; background: transparent; box-shadow: 0 8px 18px rgba(31,102,209,.24); }
+.brand-mark img { width: 100%; height: 100%; display: block; }
+.rail-nav { display: flex; flex-direction: column; gap: 12px; margin-top: 58px; }
+.rail-item { width: 48px; height: 48px; border: 0; border-radius: 15px; background: transparent; color: #9aa39f; display: grid; place-items: center; transition: .2s ease; }
+.rail-item svg, .icon-btn svg, .action-icon svg, .mobile-nav svg, .search-field svg, .shop-search svg, .share-btn svg { width: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.rail-item.active { background: var(--mint); color: var(--green); }
+.rail-profile { margin-top: auto; border-radius: 50%; background: #f0c7a8; color: #70492e; font-weight: 800; }
+
+.phone-frame { position: relative; width: 430px; height: 720px; overflow: hidden; background: #fbfcfa; border: 8px solid #fff; border-radius: 38px; box-shadow: 0 24px 65px rgba(33,70,58,.16), 0 2px 8px rgba(33,70,58,.08); }
+.topbar { height: 76px; display: flex; align-items: center; justify-content: space-between; padding: 14px 20px 8px; }
+.user-block { display: flex; align-items: center; gap: 10px; }
+.avatar { width: 43px; height: 43px; border: 0; border-radius: 50%; background: #eec9aa; color: #70492e; font-weight: 800; }
+.app-avatar { padding: 3px; background: #fff; border: 1px solid var(--line); }
+.app-avatar img { width: 100%; height: 100%; display: block; }
+.user-block p { margin: 0 0 2px; color: var(--muted); font-size: 12px; }
+.user-block strong { font: 700 14px "Manrope"; }
+.top-actions { display: flex; gap: 8px; }
+.icon-btn { position: relative; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 13px; background: #fff; color: #4d5955; display: grid; place-items: center; }
+.notification-dot { position: absolute; right: 8px; top: 7px; width: 6px; height: 6px; border: 2px solid white; border-radius: 50%; background: #f18b72; }
+
+.view-container { height: calc(100% - 76px); }
+.view { display: none; height: 100%; overflow-y: auto; padding: 8px 20px 84px; scrollbar-width: none; }
+.view::-webkit-scrollbar { display: none; }
+.view.active { display: block; }
+
+.balance-card { position: relative; height: 170px; overflow: hidden; border-radius: 24px; padding: 21px; color: white; background: linear-gradient(135deg, #1f66d1 0%, #154b96 100%); box-shadow: 0 14px 28px rgba(31,102,209,.19); }
+.balance-card::before { content: ""; position: absolute; width: 190px; height: 190px; right: -70px; top: -92px; border: 28px solid rgba(255,255,255,.055); border-radius: 50%; }
+.balance-glow { position: absolute; width: 140px; height: 140px; right: 25px; bottom: -95px; background: rgba(154,219,193,.14); border-radius: 50%; filter: blur(2px); }
+.balance-header { position: relative; display: flex; justify-content: space-between; }
+.balance-header { align-items:flex-start }
+.balance-eye-left { order:0;margin-right:10px }
+.balance-main { order:1;flex:1 }
+.balance-qr-right { order:2;width:42px;height:42px;border:2px solid #ffd45a;border-radius:12px;background:#ffb21a;color:#17304f;font-size:9px;font-weight:900;letter-spacing:.5px }
+.qr-icon-orange { display:none }
+.icon-btn#qrTopBtn { background:#ffb21a;border-color:#e49a10;color:#17304f }
+.icon-btn#qrTopBtn svg { width:18px }
+.primary-btn,.chat-support,.activation-box button { background:#f5a623 !important;color:#17304f !important }
+.quick-actions .action-icon { background:#fff0ce !important;color:#b36a00 !important }
+.action-icon svg { stroke:#b36a00 }
+.category-pills button.active,.filter-pills button.active { background:#f5a623 !important;border-color:#f5a623 !important;color:#17304f }
+.service-card,.add-cart,.prepaid-actions button,.savings-actions .secondary-btn { border-color:#f2c46a }
+.add-cart { background:#fff0ce !important;color:#9a6500 !important }
+.merchant-actions button span,.merchant-actions button,.prepaid-actions button,.secondary-btn,.service-card,.add-cart { border-color:#f2c46a }
+.merchant-actions button span { background:#fff4d6 !important;color:#9a6500 !important }
+.quick-actions button strong { color:#8a5a12 }
+.balance-header p { margin: 0 0 7px; color: rgba(255,255,255,.72); font-size: 13px; }
+.balance-line { display: flex; align-items: baseline; gap: 8px; }
+.balance-line strong { font: 800 31px "Manrope"; letter-spacing: -.8px; }
+.balance-line span { font-size: 12px; font-weight: 700; color: rgba(255,255,255,.75); }
+.eye-btn { width: 34px; height: 34px; border: 0; border-radius: 11px; background: rgba(255,255,255,.1); color: white; display: grid; place-items: center; }
+.eye-btn svg { width: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+.balance-footer { position: absolute; left: 21px; right: 21px; bottom: 18px; display: flex; justify-content: space-between; align-items: flex-end; }
+.account-switcher { display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 }
+.merchant-balance-card { background:linear-gradient(135deg,#1244a0 0%,#1f66d1 100%) }
+.network-logo.merchant-wallet { background:#ffd45a;color:#17304f }
+.merchant-actions { display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:12px 0 }
+.merchant-actions button { min-height:70px;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px }
+.merchant-actions button span { width:34px;height:34px;border-radius:11px;background:#edf4fc;color:var(--green);display:grid;place-items:center;font-weight:800 }
+.merchant-actions button strong { font-size:9px }
+.app-shell button,.modal-backdrop button { background:#f5a623 !important;border-color:#e49a10 !important;color:#17304f !important }
+.app-shell .rail-item,.app-shell .mobile-nav button,.app-shell .transaction,.app-shell .back-btn,.app-shell .icon-btn,.app-shell .account-card,.app-shell .profile-menu-btn { background:#fff !important;border-color:var(--line) !important;color:inherit }
+.app-shell .rail-item.active,.app-shell .mobile-nav button.active,.app-shell .account-card.active { background:#fff4d6 !important;border-color:#f5a623 !important;color:#17304f }
+.app-shell .primary-btn,.app-shell .chat-support,.app-shell .activation-box button,.app-shell .merchant-actions button,.app-shell .prepaid-actions button,.app-shell .category-pills button.active,.app-shell .filter-pills button.active,.app-shell .qr-actions button,.app-shell .qr-bottom-actions button { background:#f5a623 !important;border-color:#e49a10 !important;color:#17304f !important }
+.admin-search,.admin-verification { display:grid;gap:8px;margin:10px 0 }.admin-search{grid-template-columns:1fr auto}.admin-search input,.admin-verification input{height:42px;border:1px solid var(--line);border-radius:11px;padding:0 10px}.admin-search button,.admin-verification button{height:42px;border-radius:11px;font-size:10px;font-weight:800}.admin-verification{border:1px solid #f2c46a;border-radius:14px;padding:12px}.admin-verification strong{font-size:11px}.admin-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.admin-summary div{min-height:65px;border-radius:13px;background:#fff4d6;padding:9px;display:flex;flex-direction:column}.admin-summary small{font-size:8px;color:var(--muted)}.admin-summary strong{font-size:10px;margin-top:auto}.subscriber-card{border:1px solid var(--line);border-radius:15px;padding:10px;margin-top:10px}.subscriber-main{display:grid;grid-template-columns:38px 1fr auto;align-items:center}.subscriber-main>span{width:34px;height:34px;border-radius:50%;background:#fff0ce;display:grid;place-items:center;font-weight:800}.subscriber-main div{display:flex;flex-direction:column}.subscriber-main strong{font-size:11px}.subscriber-main small{color:var(--muted);font-size:9px}.account-status{font-size:8px}.account-status.active{color:var(--green)}.account-status.blocked{color:#dc6860}.subscriber-details{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}.subscriber-details span{border-radius:10px;background:#f5f8fd;padding:8px;display:flex;flex-direction:column}.subscriber-details small{color:var(--muted);font-size:8px}.subscriber-details strong{font-size:10px;margin-top:3px}.subscriber-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}.subscriber-actions button{height:38px;border-radius:10px;font-size:9px;font-weight:800}
+.account-lock-status{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}.account-lock-status span{border-radius:9px;background:#fff4d6;padding:7px;font-size:8px;text-align:center}.account-lock-status .locked{background:#fee8e6;color:#a83d36}
+.merchant-qr-print { position:relative;width:min(380px,calc(100vw - 32px));border-radius:24px;background:#fff;padding:20px;text-align:center }.merchant-qr-print h2{font:800 16px "Manrope";margin:4px 0 12px}.print-qr-card{border:3px solid #f5a623;border-radius:18px;padding:14px;display:flex;flex-direction:column;align-items:center;background:#fff}.print-logo{width:38px;height:38px}.print-qr-card strong{margin-top:8px;font-size:13px}.print-qr-card small{color:var(--muted);font-size:9px}.print-qr-wrap{width:236px;height:236px;border:2px solid #f5a623;border-radius:12px;margin:10px 0;display:grid;place-items:center}.print-qr-card b{color:#9a6500;font-size:11px}
+.pin-modal{position:relative;width:min(340px,calc(100vw - 32px));border-radius:24px;background:#fff;padding:24px;text-align:center}.pin-modal h2{margin:4px 0 5px;font:800 17px "Manrope"}.pin-modal p{margin:0 0 14px;color:var(--muted);font-size:11px}.pin-input{width:180px;height:58px;border:2px solid #f2c46a;border-radius:14px;text-align:center;font:800 24px "Manrope";letter-spacing:12px;outline:0}.pin-modal small{display:block;margin-top:10px;color:var(--muted);font-size:9px}.pin-modal .primary-btn{width:100%}
+
+@media print {
+  body * { visibility:hidden !important }
+  .merchant-qr-print,.merchant-qr-print * { visibility:visible !important }
+  .merchant-qr-print { position:absolute !important;left:50%;top:20px;transform:translateX(-50%) }
+  .merchant-qr-print .modal-close,.merchant-qr-print .primary-btn { display:none !important }
+}
+.merchant-stats { display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:12px }
+.merchant-stats div { min-height:68px;border:1px solid var(--line);border-radius:14px;background:#fff;padding:10px;display:flex;flex-direction:column }.merchant-stats small{color:var(--muted);font-size:8px}.merchant-stats strong{font-size:10px;margin-top:auto}
+.linked-account { min-height:58px;border:1px solid #79a9e8;border-radius:14px;background:#f5f8fd;display:grid;grid-template-columns:34px 1fr auto;align-items:center;padding:8px;margin:8px 0 }.linked-account>span{width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800}.linked-account div{display:flex;flex-direction:column}.linked-account small{color:var(--muted);font-size:8px}.linked-account strong{font-size:10px;margin-top:3px}.linked-account b{color:var(--green);font-size:8px}
+.phone-frame.merchant-mode .mobile-nav { display:none }
+.phone-frame.merchant-mode .view-container { height:calc(100% - 76px) }
+.account-card { min-height:68px;border:1px solid var(--line);border-radius:16px;background:#fff;display:grid;grid-template-columns:38px 1fr 18px;align-items:center;padding:8px;text-align:left;color:var(--ink) }
+.account-card.active { border-color:#79a9e8;background:#f5f8fd }.account-card-icon { width:34px;height:34px;border-radius:11px;background:#edf4fc;color:var(--green);display:grid;place-items:center;font-weight:800 }.account-card>span:nth-child(2){display:flex;flex-direction:column}.account-card small{color:var(--muted);font-size:8px}.account-card strong{font-size:10px;margin-top:4px}.account-card b{display:none;width:16px;height:16px;border-radius:50%;background:var(--green);color:#fff;text-align:center;place-items:center;font-size:9px}.account-card.active b{display:grid}
+.network-status { display: flex; align-items: center; gap: 9px; }
+.network-logo { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font: 800 17px "Manrope"; }
+.network-logo.orange { background: #ffb624; color: #fff; }
+.network-status div { display: flex; flex-direction: column; }
+.network-status small { color: rgba(255,255,255,.58); font-size: 9px; }
+.network-status strong { font-size: 12px; margin-top: 2px; }
+.card-chip { border: 0; background: transparent; display: flex; flex-direction: column; gap: 3px; padding: 8px; }
+.card-chip span { width: 3px; height: 3px; border-radius: 50%; background: white; }
+
+.quick-actions { display: grid; grid-template-columns: repeat(5,1fr); gap: 4px; padding: 17px 0 20px; }
+.quick-actions button { border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 7px; color: #59635f; }
+.quick-actions button strong { font-size: 11px; }
+.action-icon { width: 49px; height: 49px; border-radius: 16px; display: grid; place-items: center; }
+.action-icon svg { width: 21px; }
+.action-icon.mint { background: #e4eefc; color: var(--green); }
+.action-icon.blue { background: #e1edf8; color: #4e82ad; }
+.action-icon.gold { background: #faedcf; color: #bb8a31; }
+.action-icon.violet { background: #ede8f5; color: #8065a5; }
+
+.section-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; }
+.section-heading h2, .section-block h2 { margin: 0; font: 800 16px "Manrope"; }
+.section-heading button { border: 0; background: transparent; color: var(--green); font-size: 12px; font-weight: 700; }
+.transactions { display: flex; flex-direction: column; }
+.transaction { min-height: 67px; border: 0; border-bottom: 1px solid var(--line); background: transparent; display: grid; grid-template-columns: 43px 1fr auto; align-items: center; text-align: left; padding: 7px 0; color: var(--ink); }
+.merchant-icon { width: 39px; height: 39px; border-radius: 13px; display: grid; place-items: center; font-weight: 800; }
+.merchant-icon svg { width: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+.merchant-icon.food { background: #fee9d9; color: #ba7a4e; }
+.merchant-icon.orange-bg { background: #fff0cf; color: #c77d16; }
+.merchant-icon.transfer { background: #ddeef0; color: #4d8589; }
+.transaction-info { display: flex; flex-direction: column; gap: 3px; }
+.transaction-info strong { font-size: 13px; }
+.transaction-info small { color: var(--muted); font-size: 10px; }
+.transaction-amount { font-size: 12px; font-weight: 800; text-align: right; }
+.transaction-amount small { display: block; color: var(--muted); font-size: 8px; margin-top: 2px; }
+.transaction-amount.positive { color: var(--green); }
+.transaction-amount.negative { color: #5d6562; }
+
+.mobile-nav { position: absolute; z-index: 20; bottom: 0; left: 0; right: 0; height: 72px; border-top: 1px solid var(--line); background: rgba(255,255,255,.96); display: grid; grid-template-columns: repeat(5,1fr); align-items: center; backdrop-filter: blur(14px); }
+.mobile-nav button { border: 0; background: transparent; color: #9aa39f; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 9px; }
+.mobile-nav button svg { width: 20px; height: 20px; }
+.mobile-nav button.active { color: var(--green); }
+.mobile-nav .scan-nav { height: 72px; justify-content: center; }
+.scan-nav span { width: 54px; height: 54px; margin-top: -24px; border: 6px solid #fff; border-radius: 50%; background: var(--green); color: #fff; display: grid; place-items: center; box-shadow: 0 8px 18px rgba(31,102,209,.25); }
+.scan-nav span svg { width: 24px; height: 24px; }
+
+.view-heading { height: 58px; display: flex; align-items: center; gap: 10px; }
+.view-heading h1 { flex: 1; margin: 0; text-align: center; font: 800 18px "Manrope"; }
+.back-btn { width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: #59635f; font-size: 25px; line-height: 20px; }
+.payment-form { display: flex; flex-direction: column; gap: 16px; padding-top: 12px; }
+.payment-form label { display: flex; flex-direction: column; gap: 9px; color: #59635f; font-size: 12px; font-weight: 700; }
+.search-field, .amount-field { height: 58px; border: 1px solid var(--line); border-radius: 16px; background: #fff; display: flex; align-items: center; }
+.search-field svg, .shop-search svg { width: 20px; margin: 0 12px 0 16px; color: #9da7a3; }
+.search-field input { width: 100%; height: 100%; border: 0; outline: 0; background: transparent; }
+.amount-field input { width: 100%; height: 100%; border: 0; outline: 0; padding: 0 18px; background: transparent; font: 800 24px "Manrope"; }
+.amount-field span { margin-right: 16px; color: var(--muted); font-size: 12px; }
+.fee-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 2px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+.fee-row strong { color: var(--green); }.fee-row strong.free { color: var(--ink); }
+.primary-btn { height: 54px; border: 0; border-radius: 16px; background: var(--green); color: white; font-weight: 800; margin-top: 12px; box-shadow: 0 10px 20px rgba(31,102,209,.16); }
+.network-picker { display: flex; flex-direction: column; gap: 8px; }
+.network-option { height: 64px; border: 1px solid var(--line); border-radius: 15px; background: #fff; display: grid; grid-template-columns: 42px 1fr 24px; align-items: center; padding: 8px 12px; text-align: left; color: var(--ink); }
+.network-option.selected { border-color: #79a9e8; background: #f6f9fe; }
+.network-dot { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; color: white; font-weight: 800; }
+.network-dot.mtn { background: #f1bc28; }.network-dot.orange { background: #ee7d37; }.network-dot.moov { background: #56a9d8; }
+.network-option span:nth-child(2) { display: flex; flex-direction: column; }.network-option strong { font-size: 12px; }.network-option small { color: var(--muted); margin-top: 3px; }
+.network-option b { width: 20px; height: 20px; border: 1px solid var(--line); border-radius: 50%; display: none; place-items: center; color: white; font-size: 10px; }.network-option.selected b { display: grid; background: var(--green); border-color: var(--green); }
+
+.cart-btn span { position: absolute; right: 15px; top: 13px; width: 16px; height: 16px; border-radius: 50%; background: var(--orange); color: white; font-size: 9px; display: grid; place-items: center; }
+.shop-search { height: 48px; border-radius: 15px; background: #eef2ef; display: flex; align-items: center; }
+.shop-search input { height: 100%; border: 0; outline: 0; background: transparent; }.shop-search svg { width: 18px; }
+.category-pills, .filter-pills { display: flex; gap: 7px; padding: 13px 0; overflow-x: auto; }
+.category-pills button, .filter-pills button { flex: 0 0 auto; height: 34px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--muted); padding: 0 13px; font-size: 11px; }
+.category-pills button.active, .filter-pills button.active { border-color: var(--green); background: var(--green); color: white; }
+.network-dot.app-transfer { background: var(--green); }
+.service-section { margin: 4px 0 14px }
+.service-section .section-heading small { color: var(--green);font-size:10px;font-weight:800 }
+.service-grid { display:grid;grid-template-columns:repeat(5,1fr);gap:7px }
+.service-card { min-height:82px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px;position:relative }
+.service-card span { font:800 11px "Manrope" }.service-card strong { font-size:8px;margin-top:2px }.service-card small { color:var(--green);font-size:8px;margin-top:6px }
+.service-card.internet { background:#f5f8fd }.service-card.selected-service { border-color:var(--green);background:var(--mint) }
+.product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.product-card { position: relative; min-width: 0; border: 1px solid var(--line); border-radius: 17px; background: #fff; padding: 7px 7px 12px; }
+.product-art { height: 135px; border-radius: 13px; background: #f1ede7; display: grid; place-items: center; }
+.product-art span { display: block; }.product-art.bag span { width: 70px; height: 77px; border-radius: 12px 12px 20px 20px; background: #c99a73; box-shadow: inset 0 8px 0 #b88763; position: relative; }.product-art.bag span::before { content:""; position:absolute; width:38px; height:30px; border:7px solid #b88763; border-bottom:0; border-radius:30px 30px 0 0; left:16px; top:-21px; }
+.product-art.watch { background:#e9edf0; }.product-art.watch span { width:55px;height:68px;border-radius:16px;background:#242e30;box-shadow:0 -24px 0 -17px #242e30,0 24px 0 -17px #242e30;}.product-art.watch span::before {content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:#d4bd79;transform:translate(23px,30px);}
+.product-art.headphones { background:#eaf0ec; }.product-art.headphones span { width:82px;height:70px;border:10px solid #729186;border-bottom:0;border-radius:45px 45px 0 0;position:relative;}.product-art.headphones span::before,.product-art.headphones span::after{content:"";position:absolute;width:15px;height:38px;border-radius:8px;background:#3f5e55;bottom:-25px}.product-art.headphones span::before{left:-12px}.product-art.headphones span::after{right:-12px}
+.product-art.perfume { background:#f2ebe5; }.product-art.perfume span { width:58px;height:76px;border-radius:8px 8px 16px 16px;background:linear-gradient(90deg,#9a6f56,#d0a98d);box-shadow:0 -20px 0 -12px #a9a49d;}
+.product-card p { margin: 9px 2px 4px; font-size: 11px; }.product-card > strong { margin-left: 2px; font-size: 12px; }.product-card > strong small { color:var(--muted);font-size:8px}.add-cart { position:absolute;right:9px;bottom:9px;width:28px;height:28px;border:0;border-radius:9px;background:var(--mint);color:var(--green);font-size:18px;line-height:20px;}
+
+.activity-list h3 { margin: 10px 0 2px; color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .7px; }
+.profile-card { height: 86px; border: 1px solid var(--line); border-radius: 18px; display: grid; grid-template-columns: 58px 1fr auto; align-items: center; padding: 10px; }
+.profile-avatar { width: 52px;height:52px;border-radius:50%;background:#eec9aa;color:#70492e;display:grid;place-items:center;font-weight:800}.profile-card div:nth-child(2){display:flex;flex-direction:column}.profile-card strong{font-size:13px}.profile-card small{color:var(--muted);margin-top:4px}.profile-card button{border:0;border-radius:10px;background:var(--mint);color:var(--green);height:32px;font-size:10px;font-weight:800}
+.profile-menu-btn { width:36px;height:36px;border:1px solid var(--line);border-radius:12px;background:#fff;color:#59635f;font-size:15px;letter-spacing:1px }
+.profile-avatar { overflow:hidden }.profile-avatar img { width:100%;height:100%;object-fit:cover }
+.settings-list { margin-top: 16px; }.settings-list button{width:100%;height:60px;border:0;border-bottom:1px solid var(--line);background:transparent;display:grid;grid-template-columns:38px 1fr auto 20px;align-items:center;text-align:left}.settings-list button span{width:32px;height:32px;border-radius:10px;background:#eff3f0;display:grid;place-items:center;font-size:14px}.settings-list button strong{font-size:12px}.settings-list button small{color:var(--muted);font-size:10px}.settings-list button b{font-size:20px;color:#a7aeaB}
+
+.modal-backdrop { position: fixed; z-index: 100; inset: 0; background: rgba(20,35,30,.42); display: grid; place-items: center; opacity: 0; pointer-events: none; transition:.25s; backdrop-filter:blur(4px); }
+.modal-backdrop.open { opacity:1;pointer-events:auto}.qr-modal{position:relative;width:min(340px,calc(100vw - 32px));border-radius:26px;background:#fff;padding:24px;text-align:center;transform:translateY(20px);transition:.25s}.modal-backdrop.open .qr-modal{transform:none}.modal-close{position:absolute;right:14px;top:10px;border:0;background:transparent;font-size:24px;color:#8d9793}.qr-modal h2{margin:5px 0 5px;font:800 18px "Manrope"}.qr-modal>p{margin:0 0 14px;color:var(--muted);font-size:11px}.qr-wrap{width:236px;height:236px;border-radius:18px;border:1px solid var(--line);display:grid;place-items:center;margin:auto}.qr-modal>strong{display:block;margin-top:12px;font-size:13px}.qr-modal>small{display:block;color:var(--muted);margin:3px 0 14px}.share-btn{height:46px;width:100%;border:0;border-radius:14px;background:var(--green);color:white;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800}.share-btn svg{width:17px}
+
+.qr-types { width:236px;margin:0 auto 10px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.qr-types button { height:34px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--muted);font-size:10px;font-weight:700}
+.qr-types button.active { border-color:var(--green);background:var(--mint);color:var(--green)}
+.dynamic-qr-fields { display:none;width:236px;margin:0 auto 10px;text-align:left}
+.dynamic-qr-fields.open { display:block}
+.dynamic-qr-fields input { width:100%;height:42px;border:1px solid var(--line);border-radius:11px;padding:0 12px;outline:0;font-size:12px}
+.dynamic-qr-fields small { display:block;margin-top:5px;color:var(--muted);font-size:9px;text-align:center}
+
+.support-modal,.call-modal { position:relative;width:min(380px,calc(100vw - 32px));border-radius:26px;background:#fff;padding:24px;text-align:center;transform:translateY(20px);transition:.25s}
+.modal-backdrop.open .support-modal,.modal-backdrop.open .call-modal { transform:none }
+.support-avatar { width:66px;height:66px;margin:4px auto 12px;border-radius:50%;background:#e4eefc;display:grid;place-items:center;font-size:28px }
+.support-modal h2,.call-modal h2 { margin:0;font:800 18px "Manrope" }
+.support-modal>p { margin:5px 0 16px;color:var(--muted);font-size:11px }
+.support-number { border:1px solid var(--line);border-radius:17px;background:#f8faf8;padding:14px;display:flex;flex-direction:column }
+.support-number span { color:var(--muted);font-size:10px }
+.support-number strong { color:var(--green);font:800 30px "Manrope";margin:2px 0 }
+.support-number small { color:var(--muted);font-size:9px }
+.support-actions { display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0 }
+.support-call { height:92px;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none }
+.support-call span { font-size:21px;margin-bottom:5px }
+.support-call strong { font-size:11px }
+.support-call small { color:var(--muted);font-size:8px;margin-top:3px }
+.network-call { background:#f5faf7 }.internet-call { background:#f5f7fb }
+.chat-support { width:100%;height:46px;border:0;border-radius:14px;background:var(--green);color:#fff;font-weight:800 }
+.call-modal { padding:36px 24px 24px }
+.call-rings { width:118px;height:118px;margin:0 auto 14px;border-radius:50%;background:rgba(31,102,209,.08);display:grid;place-items:center;animation:callPulse 1.8s infinite }
+.call-avatar { margin:0;animation:none }
+.call-modal>p { color:var(--muted);font-size:11px;margin:6px 0 22px }
+.call-actions { display:flex;justify-content:center;gap:18px }
+.call-actions button { width:58px;height:58px;border:1px solid var(--line);border-radius:50%;background:#f6f8f7;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:18px }
+.call-actions button small { font-size:8px;margin-top:3px }
+.call-actions button.active { background:var(--mint);border-color:#79a9e8 }
+.call-actions .hangup-btn { background:#dc6860;border:0;color:#fff }
+@keyframes callPulse { 50% { box-shadow:0 0 0 12px rgba(31,102,209,.05) } }
+
+.signup-modal { position:relative;width:min(390px,calc(100vw - 28px));max-height:calc(100vh - 28px);overflow-y:auto;border-radius:26px;background:#fff;padding:20px;box-shadow:0 24px 60px rgba(31,102,209,.20);transform:translateY(20px);transition:.25s }
+.modal-backdrop.open .signup-modal { transform:none }
+.signup-brand { display:flex;align-items:center;gap:10px;margin-bottom:12px }
+.signup-brand img { width:48px;height:48px }
+.signup-brand div { display:flex;flex-direction:column }
+.signup-brand strong { color:var(--green);font:800 18px "Manrope" }
+.signup-brand small { color:var(--muted);font-size:10px;margin-top:2px }
+.signup-modal h2 { margin:0 0 14px;font:800 17px "Manrope" }
+.signup-form { display:flex;flex-direction:column;gap:10px }
+.signup-form label { display:flex;flex-direction:column;gap:6px;color:#59635f;font-size:10px;font-weight:700 }
+.signup-form input { width:100%;height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;outline:0;background:#fff;color:var(--ink);font-size:12px }
+.signup-form input:focus { border-color:#79a9e8;box-shadow:0 0 0 3px rgba(31,102,209,.08) }
+.signup-row { display:grid;grid-template-columns:1fr 1fr;gap:8px }
+.signup-phone { margin-top:2px }
+.signup-form .primary-btn { margin-top:2px }
+.dossier-description { color:var(--muted);font-size:11px;line-height:1.5 }.dossier-status{height:48px;border-radius:13px;background:#fff7e8;display:grid;place-items:center;margin:12px 0;color:#8a6a2e;font-size:11px;font-weight:800}.dossier-status.approved{background:#edf6ff;color:var(--green)}.merchant-dossier-modal{max-height:calc(100vh - 28px)}
+.signup-form select { width:100%;height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;outline:0;background:#fff;color:var(--ink);font-size:11px }
+.merchant-recharge-info { min-height:58px;border:1px solid #79a9e8;border-radius:14px;background:#f5f8fd;display:grid;grid-template-columns:32px 1fr;align-items:center;padding:8px }.merchant-recharge-info>span{width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center}.merchant-recharge-info div{display:flex;flex-direction:column}.merchant-recharge-info strong{font-size:10px}.merchant-recharge-info small{color:var(--muted);font-size:8px;margin-top:3px}
+
+.account-feature-list { display:flex;flex-direction:column;border-top:1px solid var(--line);margin-top:-4px }
+.account-feature-list button { height:58px;border:0;border-bottom:1px solid var(--line);background:transparent;display:grid;grid-template-columns:38px 1fr 20px;align-items:center;text-align:left;color:var(--ink) }
+.account-feature-list button>span:nth-child(2){display:flex;flex-direction:column}.account-feature-list strong{font-size:11px}.account-feature-list small{color:var(--muted);font-size:9px;margin-top:3px}.account-feature-list b{font-size:20px;color:#a7aeab}
+.finance-hub-grid { display:flex;flex-direction:column;margin-top:4px }
+.finance-hub-grid button { height:74px;border:0;border-bottom:1px solid var(--line);background:#fff;display:grid;grid-template-columns:44px 1fr 20px;align-items:center;text-align:left;color:var(--ink);padding:0 4px }
+.finance-hub-grid button>span { width:38px;height:38px;border-radius:12px;background:#edf4fc;display:grid;place-items:center;font-size:18px }
+.finance-hub-grid button strong { font-size:12px }
+.finance-hub-grid button small { grid-column:2;color:var(--muted);font-size:9px;margin-top:-18px }
+.finance-hub-grid button b { font-size:20px;color:#a7aeab }
+.feature-icon { width:32px;height:32px;border-radius:10px;background:#edf4fc;display:grid!important;place-items:center;font-size:15px }
+.service-list,.bank-list { display:flex;flex-direction:column;margin-top:4px }
+.service-list button,.bank-list button { height:62px;border:0;border-bottom:1px solid var(--line);background:transparent;display:grid;grid-template-columns:40px 1fr 20px;align-items:center;text-align:left;color:var(--ink) }
+.service-list button>span,.bank-logo { width:34px;height:34px;border-radius:11px;background:#edf4fc;display:grid;place-items:center;font-size:15px }.service-list button strong,.bank-list button strong{font-size:12px}.service-list button small{grid-column:2;color:var(--muted);font-size:9px;margin-top:-16px}.service-list button b,.bank-list button b{font-size:20px;color:#a7aeab}
+.savings-card { height:125px;border-radius:20px;padding:20px;background:linear-gradient(135deg,#1f66d1,#154b96);color:#fff;display:flex;flex-direction:column }.savings-card p{margin:0;color:rgba(255,255,255,.7);font-size:11px}.savings-card strong{font:800 25px "Manrope";margin:8px 0}.savings-card small{color:rgba(255,255,255,.65);font-size:9px}
+.savings-actions { display:grid;grid-template-columns:1fr 1.4fr;gap:8px }.savings-actions .primary-btn{margin:0}.secondary-btn{height:54px;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--green);font-weight:800}
+.prepaid-card { height:190px;border-radius:20px;padding:18px;color:#fff;background:linear-gradient(135deg,#17304f,#1f66d1);box-shadow:0 14px 28px rgba(31,102,209,.2);border:2px solid #ffd45a }
+.prepaid-top { display:flex;justify-content:space-between;align-items:center }.prepaid-top span{font:800 18px "Manrope";font-style:italic}.prepaid-top img{width:38px;height:38px}
+.prepaid-card>strong{display:block;margin-top:38px;font:700 16px "Manrope";letter-spacing:2px}.prepaid-details{display:flex;justify-content:space-between;margin-top:18px}.prepaid-details span{display:flex;flex-direction:column}.prepaid-details small{font-size:7px;color:rgba(255,255,255,.65)}.prepaid-details b{font-size:9px;margin-top:3px}
+.prepaid-actions { display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0 }.prepaid-actions button{height:42px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--green);font-size:9px;font-weight:800}
+.card-policy { display:flex;flex-direction:column;margin-top:12px }.card-policy button{height:48px;border:0;border-bottom:1px solid var(--line);background:transparent;text-align:left;color:var(--ink);font-size:11px}.card-policy .delete-card{color:#dc6860}
+.policy-details{border-bottom:1px solid var(--line);padding:10px 0}.policy-details summary{font-size:11px;font-weight:700;cursor:pointer}.policy-details p{color:var(--muted);font-size:9px;line-height:1.5;margin:8px 0 0}
+.bank-logo.ecobank{background:#aee1cc}.bank-logo.bicici{background:#dbe8fb}.bank-logo.sg{background:#f6c9c5}.bank-logo.nsia{background:#f4df9e}.bank-logo.microcred{background:#c5d7ef}
+.activation-box { margin-top:14px;border:1px dashed #79a9e8;border-radius:16px;background:#f5f8fd;padding:14px;text-align:center }.activation-box p{margin:0;color:var(--muted);font-size:10px}.activation-box strong{display:block;color:var(--green);font:800 24px "Manrope";letter-spacing:4px;margin:7px 0}.activation-box small{display:block;color:var(--muted);font-size:9px}.activation-box button{height:38px;margin-top:10px;border:0;border-radius:11px;background:var(--green);color:#fff;font-size:10px;font-weight:800}
+.scan-withdraw-box { height:78px;border:1px solid #79a9e8;border-radius:16px;background:#f5f8fd;display:grid;grid-template-columns:48px 1fr;align-items:center;padding:10px;margin:10px 0 }.scan-withdraw-box>span{width:42px;height:42px;border:2px solid var(--green);border-radius:10px;display:grid;place-items:center;color:var(--green);font-weight:800}.scan-withdraw-box div{display:flex;flex-direction:column}.scan-withdraw-box strong{font-size:11px}.scan-withdraw-box small{color:var(--muted);font-size:9px;margin-top:4px}
+.gold-qr { position:relative;border:3px solid #f2c94c;box-shadow:0 0 0 2px #fff3b0 inset }.gold-qr img{position:absolute;width:46px;height:46px;border:3px solid #fff;border-radius:12px;background:#fff}
+.qr-actions,.qr-bottom-actions{display:grid;gap:7px;margin:10px auto 0}.qr-actions{grid-template-columns:repeat(3,1fr);width:236px}.qr-bottom-actions{grid-template-columns:1fr 1fr;width:236px}.qr-actions button,.qr-bottom-actions button{height:38px;border:1px solid #f2c94c;border-radius:11px;background:#fffaf0;color:#71580a;font-size:9px;font-weight:800}.qr-bottom-actions button{border-color:var(--line);background:#f5f8fd;color:var(--green)}
+.toast { position:fixed;z-index:200;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;height:48px;min-width:260px;border-radius:14px;background:#17304f;color:white;display:flex;align-items:center;gap:10px;padding:0 16px;box-shadow:0 12px 30px rgba(0,0,0,.18);transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}.toast span{width:24px;height:24px;border-radius:50%;background:#78aaf1;display:grid;place-items:center}.toast p{margin:0;font-size:12px}
+
+.cart-modal { position:relative;width:min(380px,calc(100vw - 32px));border-radius:26px;background:#fff;padding:24px;transform:translateY(20px);transition:.25s}
+.modal-backdrop.open .cart-modal { transform:none }
+.cart-modal h2 { margin:0 0 15px;font:800 18px "Manrope" }
+.cart-items { max-height:220px;overflow-y:auto }
+.empty-cart { margin:25px 0;text-align:center;color:var(--muted);font-size:12px }
+.cart-item { min-height:55px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto 26px;align-items:center;gap:8px }
+.cart-item strong { font-size:12px }.cart-item span { color:var(--muted);font-size:11px }
+.remove-cart { width:26px;height:26px;border:0;border-radius:8px;background:#f5efed;color:var(--red);font-size:16px }
+.cart-summary { margin-top:12px;border-radius:15px;background:#f5f8f6;padding:12px }
+.cart-summary div { min-height:30px;display:flex;justify-content:space-between;align-items:center;font-size:11px }
+.cart-summary strong { font-size:12px }.cart-summary .merchant-fee { color:#8a6a2e }.cart-summary .merchant-fee strong { color:#8a6a2e }
+.checkout-btn { width:100%;margin-top:14px }.checkout-btn:disabled { background:#b4bdb8;box-shadow:none;cursor:not-allowed }
+
+@media (max-width: 700px) {
+  body { background: #fbfcfa; }
+  .app-shell { display:block;padding:0;}
+  .side-rail { display:none;}
+  .phone-frame { width:100%;height:100dvh;min-height:620px;border:0;border-radius:0;box-shadow:none;}
+  .topbar { padding-top:max(12px, env(safe-area-inset-top)); height:max(76px, calc(76px + env(safe-area-inset-top))); }
+  .view-container { height:calc(100% - max(76px, calc(76px + env(safe-area-inset-top))));}
+  .mobile-nav { padding-bottom:env(safe-area-inset-bottom);height:calc(72px + env(safe-area-inset-bottom));}
+}

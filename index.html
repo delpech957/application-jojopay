@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#1f66d1" />
+    <link rel="icon" href="logo.svg.png" type="image/png" />
+    <title>JoJoPay — Votre argent, partout</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="side-rail" aria-label="Navigation principale">
+        <button class="brand-mark" aria-label="Accueil JoJoPay">
+          <img src="logo.svg.png" alt="Logo JoJoPay" />
+        </button>
+        <nav class="rail-nav">
+          <button class="rail-item active" data-view="home" title="Accueil" aria-label="Accueil">
+            <svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 19.5z"/><path d="M9 21v-7h6v7"/></svg>
+          </button>
+          <button class="rail-item" data-view="send" title="Transférer" aria-label="Transférer">
+            <svg viewBox="0 0 24 24"><path d="m7 17 10-10M9 7h8v8"/></svg>
+          </button>
+          <button class="rail-item" data-view="shop" title="Boutique" aria-label="Boutique">
+            <svg viewBox="0 0 24 24"><path d="M4 9h16l-1.5 11h-13z"/><path d="M8 9V7a4 4 0 0 1 8 0v2"/></svg>
+          </button>
+          <button class="rail-item" data-view="activity" title="Activité" aria-label="Activité">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </button>
+        </nav>
+        <button class="rail-item rail-profile" data-view="profile" title="Profil" aria-label="Profil">
+          <span>AK</span>
+        </button>
+      </aside>
+
+      <main class="phone-frame">
+        <header class="topbar">
+          <div class="user-block">
+            <button class="avatar app-avatar" data-view="profile" aria-label="Ouvrir le profil JoJoPay">
+              <img src="logo.svg.png" alt="JoJoPay" />
+            </button>
+            <div>
+              <p>JoJoPay</p>
+              <strong>Akissi Konan</strong>
+            </div>
+          </div>
+          <div class="top-actions">
+            <button class="icon-btn" id="qrTopBtn" aria-label="Afficher mon QR code">
+              <span class="qr-icon-orange">QR</span>
+              <svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3z"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3v1h-3zM14 18h1v3h-1z"/></svg>
+            </button>
+            <button class="icon-btn notification-btn" aria-label="Notifications">
+              <svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 8h18c0-1-3-1-3-8"/><path d="M10 21h4"/></svg>
+              <span class="notification-dot"></span>
+            </button>
+          </div>
+        </header>
+
+        <div class="view-container">
+          <section class="view active" id="homeView">
+            <article class="balance-card">
+              <div class="balance-glow"></div>
+              <div class="balance-header">
+                <button class="eye-btn balance-eye-left" id="toggleBalance" aria-label="Masquer le solde">
+                  <svg class="eye-open" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.5"/></svg>
+                </button>
+                <div class="balance-main">
+                  <p id="balanceLabel">Compte particulier</p>
+                  <div class="balance-line">
+                    <strong id="mainBalance">245 800</strong>
+                    <span>FCFA</span>
+                  </div>
+                </div>
+                <button class="balance-qr-right" id="balanceQrBtn" type="button" aria-label="Afficher le QR">QR</button>
+              </div>
+              <div class="balance-footer">
+                <div class="network-status">
+                  <span class="network-logo orange">m</span>
+                  <div><small>Compte principal</small><strong>MTN Money</strong></div>
+                </div>
+                <button class="card-chip" aria-label="Options du compte">
+                  <span></span><span></span><span></span>
+                </button>
+              </div>
+            </article>
+
+            <div class="account-switcher" aria-label="Comptes JoJoPay">
+              <button class="account-card personal-account active" id="personalAccountBtn" type="button">
+                <span class="account-card-icon">P</span>
+                <span><small>Compte particulier</small><strong id="personalBalance">245 800 FCFA</strong></span>
+                <b>✓</b>
+              </button>
+              <button class="account-card merchant-account" id="merchantAccountBtn" type="button">
+                <span class="account-card-icon">M</span>
+                <span><small>Marchand vendeur agréé</small><strong id="merchantBalance">0 FCFA</strong></span>
+                <b>✓</b>
+              </button>
+            </div>
+
+            <nav class="quick-actions" aria-label="Actions rapides">
+              <button data-action="send"><span class="action-icon mint"><svg viewBox="0 0 24 24"><path d="m5 19 14-14M10 5h9v9"/></svg></span><strong>Envoyer</strong></button>
+              <button data-action="receive"><span class="action-icon mint"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4z"/><path d="M16 16h4v4h-4z"/></svg></span><strong>Recevoir</strong></button>
+              <button data-action="deposit"><span class="action-icon blue"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg></span><strong>Transfert</strong></button>
+              <button data-action="withdraw"><span class="action-icon gold"><svg viewBox="0 0 24 24"><path d="M12 21V9M7 14l5-5 5 5"/><path d="M5 3h14"/></svg></span><strong>Retirer</strong></button>
+              <button data-action="shop"><span class="action-icon violet"><svg viewBox="0 0 24 24"><path d="M4 9h16l-1.5 11h-13z"/><path d="M8 9V7a4 4 0 0 1 8 0v2"/></svg></span><strong>Achats</strong></button>
+            </nav>
+
+            <div class="account-feature-list">
+              <button data-view="financeHub"><span class="feature-icon">◎</span><span><strong>Services & comptes financiers</strong><small>Coffre-fort · Carte Visa · Services · Banques</small></span><b>›</b></button>
+            </div>
+
+            <section class="section-block">
+              <div class="section-heading"><h2>Activité récente</h2><button data-view="activity">Tout voir</button></div>
+              <div class="transactions">
+                <button class="transaction">
+                  <span class="merchant-icon food"><svg viewBox="0 0 24 24"><path d="M7 3v8M10 3v8M7 7h3M8.5 11v10M15 3v18M15 3c3 3 3 7 0 9"/></svg></span>
+                  <span class="transaction-info"><strong>Chez Awa</strong><small>Aujourd’hui · Paiement</small></span>
+                  <span class="transaction-amount negative">− 12 500 <small>FCFA</small></span>
+                </button>
+                <button class="transaction">
+                  <span class="merchant-icon orange-bg">M</span>
+                  <span class="transaction-info"><strong>Dépôt MTN</strong><small>Hier · Dépôt</small></span>
+                  <span class="transaction-amount positive">+ 50 000 <small>FCFA</small></span>
+                </button>
+                <button class="transaction">
+                  <span class="merchant-icon transfer"><svg viewBox="0 0 24 24"><path d="M5 8h13M15 5l3 3-3 3M19 16H6M9 13l-3 3 3 3"/></svg></span>
+                  <span class="transaction-info"><strong>Jean K.</strong><small>22 déc · Transfert reçu</small></span>
+                  <span class="transaction-amount positive">+ 25 000 <small>FCFA</small></span>
+                </button>
+              </div>
+            </section>
+          </section>
+
+          <section class="view" id="merchantHomeView">
+            <article class="balance-card merchant-balance-card">
+              <div class="balance-glow"></div>
+              <div class="balance-header">
+                <button class="eye-btn balance-eye-left" id="toggleMerchantBalance" aria-label="Masquer le solde marchand">
+                  <svg viewBox="0 0 24 24"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.5"/></svg>
+                </button>
+                <div class="balance-main">
+                  <p>Marchand vendeur agréé</p>
+                  <div class="balance-line">
+                    <strong id="merchantMainBalance">0</strong>
+                    <span>FCFA</span>
+                  </div>
+                </div>
+                <button class="balance-qr-right" id="merchantBalanceQrBtn" type="button" aria-label="QR marchand">QR</button>
+              </div>
+              <div class="balance-footer">
+                <div class="network-status">
+                  <span class="network-logo merchant-wallet">M</span>
+                  <div><small>Portefeuille marchand</small><strong>Chez Awa</strong></div>
+                </div>
+                <button class="card-chip" aria-label="Options du marchand agréé"><span></span><span></span><span></span></button>
+              </div>
+            </article>
+
+            <div class="account-switcher merchant-switcher" aria-label="Changer de compte">
+              <button class="account-card personal-account" id="merchantPersonalAccountBtn" type="button"><span class="account-card-icon">P</span><span><small>Compte particulier</small><strong id="merchantPersonalBalance">245 800 FCFA</strong></span><b>›</b></button>
+              <button class="account-card merchant-account active" type="button"><span class="account-card-icon">M</span><span><small>Marchand vendeur agréé</small><strong id="merchantCardBalance">0 FCFA</strong></span><b>✓</b></button>
+            </div>
+
+            <nav class="merchant-actions" aria-label="Actions marchand">
+              <button id="merchantCollectBtn"><span>QR</span><strong>Encaisser</strong></button>
+              <button id="printMerchantQrBtn"><span>▣</span><strong>QR à imprimer</strong></button>
+              <button id="merchantSalesBtn"><span>↗</span><strong>Ventes</strong></button>
+              <button id="merchantWithdrawBtn"><span>↓</span><strong>Retirer</strong></button>
+              <button id="merchantRechargeBtn"><span>+</span><strong>Recharger</strong></button>
+              <button id="merchantTransferBtn"><span>↔</span><strong>Vers particulier</strong></button>
+            </nav>
+
+            <div class="linked-account" id="linkedAccountInfo">
+              <span>P</span><div><small>Compte particulier associé</small><strong id="linkedPersonalPhone">+225 07 12 34 56 78</strong></div><b>Connecté</b>
+            </div>
+
+            <section class="merchant-stats">
+              <div><small>Aujourd’hui</small><strong id="merchantTodaySales">0 FCFA</strong></div>
+              <div><small>Commission 0,5 %</small><strong id="merchantTodayFee">0 FCFA</strong></div>
+              <div><small id="merchantThresholdLabel">Seuil ventes</small><strong id="merchantThresholdValue">Non défini</strong></div>
+            </section>
+
+            <section class="section-block">
+              <div class="section-heading"><h2>Ventes récentes</h2><button id="merchantViewAllSales">Tout voir</button></div>
+              <div class="transactions" id="merchantTransactions">
+                <button class="transaction"><span class="merchant-icon transfer">J</span><span class="transaction-info"><strong>Aucun paiement reçu</strong><small>Les ventes apparaîtront ici</small></span><span class="transaction-amount positive">0 <small>FCFA</small></span></button>
+              </div>
+            </section>
+          </section>
+
+          <section class="view" id="sendView">
+            <div class="view-heading"><button class="back-btn" data-view="home" aria-label="Retour">‹</button><h1>Envoyer de l’argent</h1></div>
+            <form class="payment-form" id="sendForm">
+              <label>Destination
+                <div class="network-picker transfer-type">
+                  <button type="button" class="network-option transfer-option selected" data-transfer-type="app"><span class="network-dot app-transfer">J</span><span><strong>Utilisateur JoJoPay</strong><small>Frais de 1 %</small></span><b>✓</b></button>
+                  <button type="button" class="network-option transfer-option" data-transfer-type="personal"><span class="network-dot app-transfer">P</span><span><strong>Mon compte particulier</strong><small>Transfert à 0 %</small></span><b>✓</b></button>
+                  <button type="button" class="network-option transfer-option" data-transfer-type="operator"><span class="network-dot mtn">M</span><span><strong>Mobile Money vers Mobile Money</strong><small>Frais de 1,5 %</small></span><b>✓</b></button>
+                </div>
+              </label>
+              <label>Destinataire
+                <div class="search-field"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg><input id="recipient" placeholder="Nom ou numéro" required /></div>
+              </label>
+              <label>Montant
+                <div class="amount-field"><input id="sendAmount" type="number" min="100" placeholder="0" required /><span>FCFA</span></div>
+              </label>
+              <div class="fee-row"><span id="sendFeeLabel">Frais de transfert</span><strong id="sendFee">Gratuit</strong></div>
+              <button type="submit" class="primary-btn">Continuer</button>
+            </form>
+          </section>
+
+          <section class="view" id="depositView">
+            <div class="view-heading"><button class="back-btn" data-view="home" aria-label="Retour">‹</button><h1>Transfert d’argent</h1></div>
+            <form class="payment-form" id="depositForm">
+              <div class="merchant-recharge-info" id="merchantRechargeInfo" hidden>
+                <span>✓</span>
+                <div><strong>Rechargement marchand autorisé</strong><small>Uniquement via un distributeur agréé par l’administrateur</small></div>
+              </div>
+              <label id="distributorCodeLabel" hidden>Code du distributeur agréé
+                <input id="distributorCode" placeholder="Ex. DIST-0001" />
+              </label>
+              <label id="depositSourceLabel">Source
+                <div class="network-picker">
+                  <button type="button" class="network-option selected" data-network="MTN"><span class="network-dot mtn">M</span><span><strong>MTN Money</strong><small>Mobile Money</small></span><b>✓</b></button>
+                  <button type="button" class="network-option" data-network="Orange"><span class="network-dot orange">O</span><span><strong>Orange Money</strong><small>Mobile Money</small></span><b>✓</b></button>
+                  <button type="button" class="network-option" data-network="Moov"><span class="network-dot moov">m</span><span><strong>Moov Money</strong><small>Mobile Money</small></span><b>✓</b></button>
+                </div>
+              </label>
+              <label>Montant
+                <div class="amount-field"><input id="depositAmount" type="number" min="100" placeholder="0" required /><span>FCFA</span></div>
+              </label>
+              <div class="fee-row"><span>Frais de dépôt (0,3 %)</span><strong class="free" id="depositFee">0 FCFA</strong></div>
+              <button type="submit" class="primary-btn">Déposer</button>
+            </form>
+          </section>
+
+          <section class="view" id="withdrawView">
+            <div class="view-heading"><button class="back-btn" data-view="home" aria-label="Retour">‹</button><h1>Retrait portefeuille JoJoPay (1 %)</h1></div>
+            <div class="scan-withdraw-box"><span>QR</span><div><strong>Retrait uniquement par QR</strong><small>Scannez le code JoJoPay de l’opérateur ou de l’agent.</small></div></div>
+            <button class="primary-btn" id="withdrawScanBtn">Scanner pour retirer</button>
+            <form class="payment-form" id="withdrawForm" hidden>
+              <label>Retirer vers
+                <div class="network-picker">
+                  <button type="button" class="network-option selected" data-network="MTN"><span class="network-dot mtn">M</span><span><strong>MTN Money</strong><small>•••• 5482</small></span><b>✓</b></button>
+                  <button type="button" class="network-option" data-network="Orange"><span class="network-dot orange">O</span><span><strong>Orange Money</strong><small>•••• 1934</small></span><b>✓</b></button>
+                </div>
+              </label>
+              <label>Montant
+                <div class="amount-field"><input id="withdrawAmount" type="number" min="100" placeholder="0" required /><span>FCFA</span></div>
+              </label>
+              <div class="fee-row"><span id="withdrawFeeLabel">Frais de retrait (1%)</span><strong id="withdrawFee">0 FCFA</strong></div>
+              <button type="submit" class="primary-btn">Retirer</button>
+            </form>
+          </section>
+
+          <section class="view" id="shopView">
+            <div class="view-heading"><h1>Boutique</h1><button class="icon-btn cart-btn" id="cartBtn" aria-label="Panier"><svg viewBox="0 0 24 24"><path d="M3 5h2l2 10h10l2-7H6"/><circle cx="9" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></svg><span id="cartCount">0</span></button></div>
+            <div class="shop-search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg><input placeholder="Rechercher un produit" /></div>
+            <div class="category-pills"><button class="active" data-category="all">Tout</button><button data-category="telecom">Crédit & Internet</button><button data-category="products">Produits</button></div>
+            <section class="service-section" data-service-category="credit">
+              <div class="section-heading"><h2>Crédit téléphonique</h2><small>Sans frais</small></div>
+              <div class="service-grid">
+                <button class="service-card add-cart" data-price="500" data-service-name="Crédit 500 FCFA" aria-label="Acheter du crédit 500 FCFA"><span>500</span><strong>FCFA</strong><small>Gratuit</small></button>
+                <button class="service-card add-cart" data-price="1000" data-service-name="Crédit 1 000 FCFA" aria-label="Acheter du crédit 1000 FCFA"><span>1 000</span><strong>FCFA</strong><small>Gratuit</small></button>
+                <button class="service-card add-cart" data-price="2000" data-service-name="Crédit 2 000 FCFA" aria-label="Acheter du crédit 2000 FCFA"><span>2 000</span><strong>FCFA</strong><small>Gratuit</small></button>
+                <button class="service-card add-cart" data-price="5000" data-service-name="Crédit 5 000 FCFA" aria-label="Acheter du crédit 5000 FCFA"><span>5 000</span><strong>FCFA</strong><small>Gratuit</small></button>
+                <button class="service-card add-cart" data-price="10000" data-service-name="Crédit 10 000 FCFA" aria-label="Acheter du crédit 10000 FCFA"><span>10 000</span><strong>FCFA</strong><small>Gratuit</small></button>
+              </div>
+            </section>
+            <section class="service-section" data-service-category="internet">
+              <div class="section-heading"><h2>Forfaits Internet</h2><small>Sans frais</small></div>
+              <div class="service-grid">
+                <button class="service-card internet add-cart" data-price="500" data-service-name="Forfait Internet 500 FCFA" aria-label="Souscrire Internet 500 FCFA"><span>500</span><strong>FCFA</strong><small>Gratuit</small></button>
+                <button class="service-card internet add-cart" data-price="1000" data-service-name="Forfait Internet 1 000 FCFA" aria-label="Souscrire Internet 1000 FCFA"><span>1 000</span><strong>FCFA</strong><small>Gratuit</small></button>
+                <button class="service-card internet add-cart" data-price="2000" data-service-name="Forfait Internet 2 000 FCFA" aria-label="Souscrire Internet 2000 FCFA"><span>2 000</span><strong>FCFA</strong><small>Gratuit</small></button>
+                <button class="service-card internet add-cart" data-price="5000" data-service-name="Forfait Internet 5 000 FCFA" aria-label="Souscrire Internet 5000 FCFA"><span>5 000</span><strong>FCFA</strong><small>Gratuit</small></button>
+                <button class="service-card internet add-cart" data-price="10000" data-service-name="Forfait Internet 10 000 FCFA" aria-label="Souscrire Internet 10000 FCFA"><span>10 000</span><strong>FCFA</strong><small>Gratuit</small></button>
+              </div>
+            </section>
+            <div class="product-grid" data-product-category="products">
+              <article class="product-card" data-category="products"><div class="product-art bag"><span></span></div><p>Mini sac élégance</p><strong>18 500 <small>FCFA</small></strong><button class="add-cart" data-price="18500" aria-label="Ajouter au panier">+</button></article>
+              <article class="product-card" data-category="products"><div class="product-art watch"><span></span></div><p>Montre classique</p><strong>32 000 <small>FCFA</small></strong><button class="add-cart" data-price="32000" aria-label="Ajouter au panier">+</button></article>
+              <article class="product-card" data-category="products"><div class="product-art headphones"><span></span></div><p>Casque sans fil</p><strong>24 900 <small>FCFA</small></strong><button class="add-cart" data-price="24900" aria-label="Ajouter au panier">+</button></article>
+              <article class="product-card" data-category="products"><div class="product-art perfume"><span></span></div><p>Parfum Élégance</p><strong>15 000 <small>FCFA</small></strong><button class="add-cart" data-price="15000" aria-label="Ajouter au panier">+</button></article>
+              <article class="product-card" data-category="products"><div class="product-art bag"><span></span></div><p>Pack boutique 50 000</p><strong>50 000 <small>FCFA</small></strong><button class="add-cart" data-price="50000" aria-label="Ajouter au panier">+</button></article>
+            </div>
+          </section>
+
+          <section class="view" id="servicesView">
+            <div class="view-heading"><button class="back-btn" data-view="home" aria-label="Retour">‹</button><h1>Paiement de services</h1></div>
+            <div class="service-list">
+              <button data-service-name="CIE / Électricité"><span>⚡</span><strong>Électricité</strong><small>CIE, service public</small><b>›</b></button>
+              <button data-service-name="SODECI / Eau"><span>💧</span><strong>Eau</strong><small>SODECI, factures</small><b>›</b></button>
+              <button data-service-name="CANAL+"><span>📺</span><strong>CANAL+</strong><small>Abonnement télé</small><b>›</b></button>
+              <button data-service-name="Internet / TV"><span>🌐</span><strong>Internet & TV</strong><small>Box et forfaits</small><b>›</b></button>
+            </div>
+            <form class="payment-form" id="billForm">
+              <label>Service
+                <input id="billService" value="CIE / Électricité" readonly />
+              </label>
+              <label>Référence du service
+                <input id="billReference" placeholder="Numéro client ou contrat" required />
+              </label>
+              <label>Montant
+                <div class="amount-field"><input id="billAmount" type="number" min="500" placeholder="0" required /><span>FCFA</span></div>
+              </label>
+              <button type="submit" class="primary-btn">Payer le service</button>
+            </form>
+          </section>
+
+          <section class="view" id="savingsView">
+            <div class="view-heading"><button class="back-btn" data-view="home" aria-label="Retour">‹</button><h1>Coffre-fort épargne</h1></div>
+            <article class="savings-card"><p>Épargne disponible</p><strong id="savingsBalance">0 FCFA</strong><small>Retrait uniquement vers le compte principal</small></article>
+            <form class="payment-form" id="savingsForm">
+              <label>Montant
+                <div class="amount-field"><input id="savingsAmount" type="number" min="500" placeholder="0" required /><span>FCFA</span></div>
+              </label>
+              <div class="savings-actions">
+                <button type="button" class="secondary-btn" id="withdrawSavings">Récupérer</button>
+                <button type="submit" class="primary-btn">Mettre en épargne</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="view" id="prepaidView">
+            <div class="view-heading"><button class="back-btn" data-view="home" aria-label="Retour">‹</button><h1>Carte prépayée Visa</h1></div>
+            <article class="prepaid-card">
+              <div class="prepaid-top"><span>VISA</span><img src="logo.svg.png" alt="JoJoPay" /></div>
+              <strong id="prepaidNumber">•••• •••• •••• ••••</strong>
+              <div class="prepaid-details"><span><small>TITULAIRE</small><b id="prepaidName">AKISSI KONAN</b></span><span><small>EXP</small><b id="prepaidExp">••/••</b></span><span><small>CVV</small><b id="prepaidCvv">•••</b></span></div>
+            </article>
+            <div class="prepaid-actions">
+              <button id="generatePrepaid">Générer ma carte</button>
+              <button id="reloadPrepaid">Recharger</button>
+              <button id="recoverPrepaid">Récupérer l’argent</button>
+            </div>
+            <form class="payment-form" id="prepaidAmountForm">
+              <label>Montant
+                <div class="amount-field"><input id="prepaidAmount" type="number" min="500" placeholder="0" required /><span>FCFA</span></div>
+              </label>
+            </form>
+            <div class="card-policy">
+              <button id="privacyPolicyBtn">Politique de confidentialité</button>
+              <button id="cardTermsBtn">Conditions générales d’utilisation Visa</button>
+              <details class="policy-details"><summary>Fiche politique & CGU</summary><p>Les données de la carte sont utilisées uniquement pour les paiements autorisés. Ne communiquez jamais votre numéro de carte, votre expiration ou votre CVV. La carte virtuelle reste soumise aux conditions Visa, aux règles de sécurité JoJoPay et à la réglementation locale.</p></details>
+              <button class="delete-card" id="deletePrepaid">Supprimer la carte</button>
+            </div>
+          </section>
+
+          <section class="view" id="banksView">
+            <div class="view-heading"><button class="back-btn" data-view="home" aria-label="Retour">‹</button><h1>Banques & microfinances</h1></div>
+            <div class="bank-list">
+              <button data-bank="Ecobank"><span class="bank-logo ecobank">E</span><strong>Ecobank</strong><b>›</b></button>
+              <button data-bank="BICICI"><span class="bank-logo bicici">B</span><strong>BICICI</strong><b>›</b></button>
+              <button data-bank="Société Générale"><span class="bank-logo sg">SG</span><strong>Société Générale</strong><b>›</b></button>
+              <button data-bank="NSIA Banque"><span class="bank-logo nsia">N</span><strong>NSIA Banque</strong><b>›</b></button>
+              <button data-bank="Microcred"><span class="bank-logo microcred">M</span><strong>Microcred</strong><b>›</b></button>
+            </div>
+            <div class="activation-box">
+              <p>Clé d’activation</p>
+              <strong id="activationKey">••••••••</strong>
+              <small>Donnez cette clé au conseiller client pour associer votre compte bancaire.</small>
+              <button type="button" id="generateActivation">Générer une clé</button>
+            </div>
+          </section>
+
+          <section class="view" id="appSettingsView">
+            <div class="view-heading"><button class="back-btn" data-view="profile" aria-label="Retour">‹</button><h1>Paramètres de l’application</h1></div>
+            <div class="settings-list app-settings">
+              <button id="addAccountSetting"><span>➕</span><strong>Ajouter un autre compte</strong><b>›</b></button>
+              <button id="inviteFriendSetting"><span>👥</span><strong>Inviter un ami</strong><b>›</b></button>
+              <button id="promoSetting"><span>🎟️</span><strong>Code promotionnel</strong><b>›</b></button>
+              <button id="agentsSetting"><span>📍</span><strong>Trouver les agents à proximité</strong><b>›</b></button>
+              <button id="limitsSetting"><span>✓</span><strong>Vérifier votre plafond</strong><b>›</b></button>
+              <button id="supportSettingApp"><span>🎧</span><strong>Contacter le service client</strong><b>›</b></button>
+              <button id="pinSetting"><span>🔐</span><strong>Modifier votre code secret</strong><b>›</b></button>
+              <button id="devicesSetting"><span>📱</span><strong>Appareils connectés</strong><b>›</b></button>
+              <button id="adminConsoleBtn"><span>🛡️</span><strong>Console administrateur</strong><b>›</b></button>
+            </div>
+          </section>
+
+          <section class="view" id="adminView">
+            <div class="view-heading"><button class="back-btn" data-view="appSettings" aria-label="Retour">‹</button><h1>Administration JoJoPay</h1></div>
+            <div class="admin-search"><input id="subscriberSearch" placeholder="Rechercher nom ou numéro" /><button id="subscriberSearchBtn" type="button">Rechercher</button></div>
+            <form class="admin-verification" id="adminVerificationForm">
+              <strong>Vérification de réactivation</strong>
+              <input id="reactivateName" placeholder="Nom complet" required />
+              <input id="reactivateBirthDate" type="date" required />
+              <input id="reactivateBirthPlace" placeholder="Lieu de naissance" required />
+              <input id="reactivateTransactions" placeholder="Derniers numéros de transaction" required />
+              <button type="submit">Vérifier & réactiver</button>
+            </form>
+            <div class="admin-summary">
+              <div><small>Abonnés</small><strong>2</strong></div>
+              <div><small>Soldes visibles</small><strong id="adminTotalBalance">490 800 FCFA</strong></div>
+              <div><small>Marchands</small><strong>1</strong></div>
+            </div>
+            <div class="subscriber-list" id="subscriberList">
+              <article class="subscriber-card" data-subscriber="Akissi Konan 2250712345678">
+                <div class="subscriber-main"><span>AK</span><div><strong>Akissi Konan</strong><small>+225 07 12 34 56 78</small></div><b class="account-status active" id="subscriberStatus1">Actif</b></div>
+                <div class="subscriber-details"><span><small>Solde particulier</small><strong id="adminPersonalBalance">245 800 FCFA</strong></span><span><small>Solde marchand</small><strong id="adminMerchantBalance">0 FCFA</strong></span></div>
+                <div class="account-lock-status"><span id="personalLockStatus">Particulier : actif</span><span id="merchantLockStatus">Marchand : actif</span></div>
+                <div class="subscriber-actions"><button type="button" class="block-subscriber" data-subscriber-id="subscriber1">Bloquer à distance</button><button type="button" class="reactivate-subscriber" data-subscriber-id="subscriber1">Activer à distance</button></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="view" id="financeHubView">
+            <div class="view-heading"><button class="back-btn" data-view="home" aria-label="Retour">‹</button><h1>Services & comptes financiers</h1></div>
+            <div class="finance-hub-grid">
+              <button data-view="savings"><span>🏦</span><strong>Coffre-fort épargne</strong><small id="savingsSummary">0 FCFA disponible</small><b>›</b></button>
+              <button data-view="prepaid"><span>💳</span><strong>Carte prépayée Visa</strong><small id="prepaidSummary">Non générée</small><b>›</b></button>
+              <button data-view="services"><span>⚡</span><strong>Paiement de services</strong><small>Électricité, eau, télécom</small><b>›</b></button>
+              <button data-view="banks"><span>🏛️</span><strong>Banques & microfinances</strong><small>Associer un compte bancaire</small><b>›</b></button>
+            </div>
+          </section>
+
+          <section class="view" id="activityView">
+            <div class="view-heading"><button class="back-btn" data-view="home" aria-label="Retour">‹</button><h1>Activité</h1></div>
+            <div class="filter-pills"><button class="active">Tous</button><button>Entrées</button><button>Sorties</button></div>
+            <div class="activity-list">
+              <h3>Aujourd’hui</h3>
+              <div class="transactions">
+                <button class="transaction"><span class="merchant-icon food">A</span><span class="transaction-info"><strong>Chez Awa</strong><small>13:42 · Paiement</small></span><span class="transaction-amount negative">− 12 500 <small>FCFA</small></span></button>
+              </div>
+              <h3>Hier</h3>
+              <div class="transactions">
+                <button class="transaction"><span class="merchant-icon orange-bg">M</span><span class="transaction-info"><strong>Dépôt MTN</strong><small>16:08 · Dépôt</small></span><span class="transaction-amount positive">+ 50 000 <small>FCFA</small></span></button>
+                <button class="transaction"><span class="merchant-icon transfer">J</span><span class="transaction-info"><strong>Jean K.</strong><small>09:21 · Transfert reçu</small></span><span class="transaction-amount positive">+ 25 000 <small>FCFA</small></span></button>
+              </div>
+            </div>
+          </section>
+
+          <section class="view" id="profileView">
+            <div class="view-heading"><button class="back-btn" data-view="home" aria-label="Retour">‹</button><h1>Mon profil</h1><button class="profile-menu-btn" id="profileMenuBtn" aria-label="Paramètres">•••</button></div>
+            <div class="profile-card"><div class="profile-avatar" id="profileAvatar">AK</div><div><strong id="profileFullName">Akissi Konan</strong><small>+225 07 12 34 56 78</small></div><button id="editProfileBtn" type="button">Modifier</button></div>
+            <div class="settings-list">
+              <button><span>🔒</span><strong>Sécurité</strong><b>›</b></button>
+              <button id="merchantModeSetting"><span>🏪</span><strong>Dossier marchand agréé</strong><small id="merchantModeLabel">Non soumis</small><b>›</b></button>
+              <button><span>🏦</span><strong>Comptes mobiles</strong><b>›</b></button>
+              <button><span>🌍</span><strong>Langue</strong><small>Français</small><b>›</b></button>
+              <button id="supportSetting"><span>❓</span><strong>Aide & support</strong><b>›</b></button>
+            </div>
+          </section>
+        </div>
+
+        <nav class="mobile-nav" aria-label="Navigation mobile">
+          <button class="active" data-view="home"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 19.5z"/><path d="M9 21v-7h6v7"/></svg><span>Accueil</span></button>
+          <button data-view="send"><svg viewBox="0 0 24 24"><path d="m7 17 10-10M9 7h8v8"/></svg><span>Transférer</span></button>
+          <button class="scan-nav" id="scanNavBtn" aria-label="Scanner"><span><svg viewBox="0 0 24 24"><path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5"/></svg></span></button>
+          <button data-view="shop"><svg viewBox="0 0 24 24"><path d="M4 9h16l-1.5 11h-13z"/><path d="M8 9V7a4 4 0 0 1 8 0v2"/></svg><span>Boutique</span></button>
+          <button data-view="activity"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Activité</span></button>
+        </nav>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+      <div class="qr-modal">
+        <button class="modal-close" aria-label="Fermer">×</button>
+        <h2 id="qrTitle">Mon QR personnel JoJoPay</h2>
+        <p>Recevoir, envoyer ou payer des services</p>
+        <div class="qr-types">
+          <button type="button" class="active" id="staticQrBtn">Personnel</button>
+          <button type="button" id="dynamicQrBtn">Paiement</button>
+        </div>
+        <div class="dynamic-qr-fields" id="dynamicQrFields">
+          <input id="dynamicQrAmount" type="number" min="100" placeholder="Montant en FCFA" />
+          <small>Valide 10 minutes · Signature sécurisée</small>
+        </div>
+        <div class="qr-wrap gold-qr"><canvas id="qrCanvas" width="220" height="220"></canvas><img src="logo.svg.png" alt="Logo JoJoPay" /></div>
+        <strong>Akissi Konan</strong>
+        <small>+225 07 12 34 56 78</small>
+        <div class="qr-actions">
+          <button type="button" id="qrReceiveBtn">Recevoir</button>
+          <button type="button" id="qrSendBtn">Envoyer</button>
+          <button type="button" id="qrPayBtn">Payer</button>
+        </div>
+        <div class="qr-bottom-actions">
+          <button type="button" id="qrScanBtn">Scanner un code</button>
+          <button type="button" id="qrCardBtn">Ma carte</button>
+        </div>
+        <button class="share-btn" id="shareQr"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="18" cy="19" r="2"/><path d="m8 11 8-5M8 13l8 5"/></svg>Partager mon QR</button>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="cartModal" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+        <div class="cart-modal">
+          <button class="modal-close" id="closeCart" aria-label="Fermer">×</button>
+          <h2 id="cartTitle">Mon panier</h2>
+          <div id="cartItems" class="cart-items">
+            <p class="empty-cart">Votre panier est vide</p>
+          </div>
+          <div class="cart-summary">
+            <div><span>Total à payer</span><strong id="cartTotal">0 FCFA</strong></div>
+            <div class="merchant-fee"><span>Commission vendeur après seuil</span><strong id="cartFee">Calcul automatique</strong></div>
+            <div><span>Montant client payé</span><strong id="merchantNet">0 FCFA</strong></div>
+          </div>
+          <button class="primary-btn checkout-btn" id="checkoutBtn" disabled>Payer maintenant</button>
+        </div>
+    </div>
+
+    <div class="modal-backdrop" id="supportModal" role="dialog" aria-modal="true" aria-labelledby="supportTitle">
+        <div class="support-modal">
+          <button class="modal-close" id="closeSupport" aria-label="Fermer">×</button>
+          <div class="support-avatar">🎧</div>
+          <h2 id="supportTitle">Service client JoJoPay</h2>
+          <p>Notre équipe est disponible 24 h/24</p>
+          <div class="support-number">
+            <span>Numéro d’assistance</span>
+            <strong>3333</strong>
+            <small>Appel depuis votre téléphone ou via Internet</small>
+          </div>
+          <div class="support-actions">
+            <a class="support-call network-call" href="tel:3333">
+              <span>📞</span>
+              <strong>Appeler le 3333</strong>
+              <small>Appel réseau</small>
+            </a>
+            <button class="support-call internet-call" id="internetCallBtn" type="button">
+              <span>🌐</span>
+              <strong>Appel Internet</strong>
+              <small>Voix sur Wi-Fi ou data</small>
+            </button>
+          </div>
+          <button class="chat-support" id="chatSupportBtn" type="button">Ouvrir le chat d’assistance</button>
+        </div>
+    </div>
+
+    <div class="modal-backdrop" id="callModal" role="dialog" aria-modal="true" aria-labelledby="callTitle">
+        <div class="call-modal">
+          <div class="call-rings"><div class="support-avatar call-avatar">🎧</div></div>
+          <h2 id="callTitle">Service client JoJoPay</h2>
+          <p id="callStatus">Connexion Internet…</p>
+          <div class="call-actions">
+            <button id="muteCallBtn" type="button" aria-label="Couper le micro">🎙️<small>Micro</small></button>
+            <button id="speakerCallBtn" type="button" aria-label="Activer le haut-parleur">🔊<small>Audio</small></button>
+            <button class="hangup-btn" id="hangupCallBtn" type="button" aria-label="Raccrocher">📞<small>Raccrocher</small></button>
+          </div>
+        </div>
+    </div>
+
+    <div class="modal-backdrop" id="signupModal" role="dialog" aria-modal="true" aria-labelledby="signupTitle">
+      <div class="signup-modal">
+          <button class="modal-close" id="closeSignup" aria-label="Fermer">×</button>
+          <div class="signup-brand">
+            <img src="logo.svg.png" alt="Logo JoJoPay" />
+            <div><strong>JoJoPay</strong><small>Créer votre compte</small></div>
+          </div>
+          <h2 id="signupTitle">Vos informations personnelles</h2>
+          <form id="signupForm" class="signup-form">
+            <label>Nom
+              <input id="signupLastName" name="lastName" autocomplete="family-name" placeholder="Ex. Konan" required />
+            </label>
+            <label>Prénom
+              <input id="signupFirstName" name="firstName" autocomplete="given-name" placeholder="Ex. Akissi" required />
+            </label>
+            <div class="signup-row">
+              <label>Date de naissance
+                <input id="signupBirthDate" name="birthDate" type="date" required />
+              </label>
+              <label>Lieu de naissance
+                <input id="signupBirthPlace" name="birthPlace" placeholder="Ex. Abidjan" required />
+              </label>
+            </div>
+            <label class="signup-phone">Numéro mobile
+              <input id="signupPhone" name="phone" type="tel" autocomplete="tel" placeholder="+225 07 00 00 00 00" required />
+            </label>
+            <button type="submit" class="primary-btn">Créer mon compte</button>
+          </form>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="merchantDossierModal" role="dialog" aria-modal="true" aria-labelledby="merchantDossierTitle">
+      <div class="signup-modal merchant-dossier-modal">
+        <button class="modal-close" id="closeMerchantDossier" aria-label="Fermer">×</button>
+        <h2 id="merchantDossierTitle">Dossier marchand agréé</h2>
+        <p class="dossier-description">Le Marchand agréé est créé uniquement après validation administrative du dossier.</p>
+        <div class="dossier-status" id="merchantDossierStatus"><span>Non soumis</span></div>
+        <form id="merchantDossierForm" class="signup-form">
+          <label>Nom commercial
+            <input id="merchantBusinessName" placeholder="Nom de votre entreprise" required />
+          </label>
+          <label>Pièce d’identité / RCCM
+            <input id="merchantDocument" placeholder="Numéro de la pièce ou du registre" required />
+          </label>
+          <label>Numéro du compte particulier
+            <input id="merchantLinkedPhone" type="tel" placeholder="+225 07 00 00 00 00" required />
+          </label>
+          <label>Type de surface
+            <select id="merchantSurfaceType" required>
+              <option value="">Sélectionner</option>
+              <option value="small">Petite surface — seuil 400 000 FCFA</option>
+              <option value="large">Grande surface — seuil 2 500 000 FCFA</option>
+            </select>
+          </label>
+          <button type="submit" class="primary-btn" id="submitMerchantDossier">Soumettre pour validation</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinTitle">
+      <div class="pin-modal">
+        <button class="modal-close" id="closePinModal" aria-label="Fermer">×</button>
+        <h2 id="pinTitle">Code secret JoJoPay</h2>
+        <p id="pinAccountLabel">Compte particulier</p>
+        <input id="pinInput" class="pin-input" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="••••" />
+        <small id="pinAttempts">3 essais disponibles</small>
+        <button class="primary-btn" id="confirmPinBtn">Valider le code</button>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="merchantQrPrintModal" role="dialog" aria-modal="true" aria-labelledby="merchantQrPrintTitle">
+      <div class="merchant-qr-print">
+        <button class="modal-close" id="closeMerchantQrPrint" aria-label="Fermer">×</button>
+        <h2 id="merchantQrPrintTitle">QR de paiement marchand</h2>
+        <div class="print-qr-card">
+          <img class="print-logo" src="logo.svg.png" alt="JoJoPay" />
+          <strong>Chez Awa</strong>
+          <small>Marchand vendeur agréé</small>
+          <div class="print-qr-wrap"><canvas id="merchantPrintQrCanvas" width="220" height="220"></canvas></div>
+          <b>Scannez pour payer</b>
+        </div>
+        <button class="primary-btn" id="printMerchantQr">Imprimer le QR</button>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"><span>✓</span><p></p></div>
+    <script src="app.js"></script>
+  </body>
+</html>
